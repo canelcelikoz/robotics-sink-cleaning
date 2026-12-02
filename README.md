@@ -27,3 +27,9 @@ Set up a __static ip__ on the network interface connected to the robot. The sett
 ## Important
 
 Be always sure that you know what you do before executing code on the robot. If not talk to Max or Arne before executing it!
+
+## Task 15: compare the sink mesh
+
+Run `exercises.Task_15_CheckSinkMesh.main()` in IntelliJ with this project as the working directory. Opening the interface does not connect or move the robot. Use program argument `--preview` for synthetic example points without a robot connection.
+
+Capture 3-4 rim references to align the model, then capture independent bowl points and inspect their gaps in millimetres. Each capture is saved under `data/mesh-surveys/`. See [the Task 15 guide](docs/mesh-survey.md).

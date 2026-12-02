@@ -28,3 +28,11 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 tasks.named('test') { useJUnit() }
+
+// Resolve the complete SDK/JAXB runtime for the Python calibration reader; no robot connection.
+tasks.register('calibrationClasspath') {
+    doLast {
+        file('.tools').mkdirs()
+        file('.tools/calibration-classpath.txt').text = configurations.runtimeClasspath.asPath
+    }
+}

@@ -1,0 +1,9 @@
+[project]
+name = "iiwa-test-calibration"
+version = "0.1.0"
+description = "Offline and Sunrise TCP pivot calibration for the lab project"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==1.26.4"]
+
+[tool.uv]
+package = false

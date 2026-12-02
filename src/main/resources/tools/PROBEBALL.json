@@ -1,0 +1,27 @@
+{
+  "name": "PROBEBALL",
+  "source": "User photo: Ball-probing Static Mount",
+  "reported_mass_kg_including_screw_mount": 0.8128,
+  "nominal_tcp_z_mm": 223.7,
+  "tcp_xy_source": "Six-pose flange calibration; depends on screw-mount orientation",
+  "scope": "Initial tool configuration; pivot calibration saves measured TCP geometry separately and does not apply it automatically",
+  "initial_tcp_xyz_mm": [
+    0,
+    0,
+    223.7
+  ],
+  "estimated_centre_of_mass_xyz_mm": [
+    0,
+    0,
+    150
+  ],
+  "centre_of_mass_status": "User-authorized rough initial estimate toward the heavier ball; not measured",
+  "inertia_kg_m2": [
+    0,
+    0,
+    0
+  ],
+  "inertia_status": "Course template zero convention; not measured physical inertia",
+  "sunrise_template": "PROBEBALL in RoboticsAPI.data.xml",
+  "selected_by": "Task_12_ProbeSurface"
+}

@@ -61,8 +61,12 @@ public class SunriseConnector {
      * class containing the main function must be derived from RoboticsAPIApplication.
      */
     public static void initialize(RoboticsAPIApplication app) {
-        instance = new SunriseConnector(app);
+        initialize(app, "EXERCISE_TOO");
+    }
 
+    /** Select a named course tool for this application without changing other exercise defaults. */
+    public static void initialize(RoboticsAPIApplication app, String toolTemplateName) {
+        instance = new SunriseConnector(app, toolTemplateName);
         controlGui = new ControlGUI();
     }
 
@@ -144,7 +148,7 @@ public class SunriseConnector {
         return getInstance().robot.getCurrentCartesianPosition(getInstance().tool.getDefaultMotionFrame());
     }
 
-    private SunriseConnector(RoboticsAPIApplication app) {
+    private SunriseConnector(RoboticsAPIApplication app, String toolTemplateName) {
         this.app = app;
         // this.cabinet = (SunriseController) app.getController("KUKA_Sunrise_Cabinet_1");
         this.cabinet = (SunriseController) app.getContext().getDefaultController();
@@ -152,7 +156,7 @@ public class SunriseConnector {
         robot = (LBR) app.getContext().getDeviceFromType(LBR.class);
 
         // tool = app.getApplicationData().createFromTemplate("NO_TOOL");
-        tool = app.getApplicationData().createFromTemplate("EXERCISE_TOO");
+        tool = app.getApplicationData().createFromTemplate(toolTemplateName);
         tool.attachTo(robot.getFlange());
         tool.setDefaultMotionFrame(tool.getFrame("/TCP"));
 
