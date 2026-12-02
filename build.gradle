@@ -11,6 +11,8 @@ repositories {
 }
 
 dependencies {
+    implementation 'com.google.code.gson:gson:2.11.0'
+    testImplementation 'junit:junit:4.13.2'
     implementation fileTree(dir: 'lib/KUKAJavaLib', include: '*.jar')
     implementation "jakarta.xml.bind:jakarta.xml.bind-api:2.3.2"
     implementation "org.glassfish.jaxb:jaxb-runtime:2.3.2"
@@ -19,3 +21,10 @@ dependencies {
     implementation group: 'org.slf4j', name: 'slf4j-api', version: '1.7.25'
 }
 
+
+// Keep course-compatible bytecode when building with the workstation JDK.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+    options.encoding = 'UTF-8'
+}
+tasks.named('test') { useJUnit() }

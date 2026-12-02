@@ -10,3 +10,11 @@ cmake-build-debug
 cmake-build-release
 .robotapplock
 bin
+
+# Local SDK, recordings and workstation files
+lib/
+data/
+stuff/
+.DS_Store
+.tools/
+.venv/
